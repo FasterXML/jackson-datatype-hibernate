@@ -74,6 +74,8 @@ jobs:
       run: find ~/.m2/repository/tools/jackson ~/.m2/repository/com/fasterxml/jackson -type d -name '*-SNAPSHOT' -prune -exec rm -rf {} + 2>/dev/null || true
     - name: Build
       run: ./mvnw -B -q -ff -ntp verify
+    - name: Build With Enhancement
+      run: ./mvnw -Penhanced -B -q -ff -ntp verify
     - name: Extract project Maven version
       id: projectVersion
       # Read straight from the pom (`yq` is preinstalled on runners): running
